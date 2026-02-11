@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Miss Chand 🌙</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Playfair Display', serif;
+    color: #f5e6c8;
+    text-align: center;
+    overflow: hidden;
+    background: radial-gradient(circle at top, #1a1a40, #0d0d26 70%);
+}
+
+/* Twinkling Stars */
+.star {
+    position: fixed;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 2s infinite alternate;
+    z-index: 0;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+}
+
+/* Glowing Moon */
+.moon {
+    position: absolute;
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 140px;
+    height: 140px;
+    background: radial-gradient(circle, #fff 40%, #ddd 60%, transparent 70%);
+    border-radius: 50%;
+    box-shadow: 0 0 40px rgba(255,255,255,0.8),
+                0 0 100px rgba(255,255,255,0.5);
+    animation: glow 3s ease-in-out infinite alternate;
+    z-index: 1;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 40px rgba(255,255,255,0.6); }
+    to { box-shadow: 0 0 100px rgba(255,255,255,1); }
+}
+
+.card {
+    margin: 200px auto;
+    padding: 60px 40px;
+    width: 65%;
+    background: rgba(255, 250, 240, 0.95);
+    border: 2px solid #d4af37;
+    box-shadow: 0 0 40px rgba(212,175,55,0.6);
+    border-radius: 10px;
+    position: relative;
+    z-index: 2;
+    color: #3e2f1c;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.5em;
+    color: #d4af37;
+}
+
+#question, .sher {
+    font-size: 1.6em;
+    margin: 30px 0;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-out {
+    opacity: 0;
+    transform: translateY(-20px);
+}
+
+.fade-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.btn {
+    padding: 12px 35px;
+    font-size: 1em;
+    margin: 15px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: 'Playfair Display', serif;
+}
+
+#yesBtn {
+    background-color: #d4af37;
+    color: white;
+    border: none;
+}
+
+#yesBtn:hover {
+    background-color: #b68d2c;
+    transform: scale(1.05);
+}
+
+#noBtn {
+    background-color: white;
+    border: 2px solid #d4af37;
+    color: #b68d2c;
+    position: absolute;
+}
+
+/* Rose petals */
+.petal {
+    position: fixed;
+    top: -20px;
+    font-size: 20px;
+    animation: fall linear forwards;
+    z-index: 3;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0.9;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Music -->
+<audio autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Moon -->
+<div class="moon"></div>
+
+<div class="card" id="mainCard">
+    <h1>Miss Chand 🌙 ✨</h1>
+
+    <div class="sher">
+        "Chaand bhi sharma jaaye teri roshni ke saamne,<br>
+        Har dua mein sirf tera hi naam aaye mere afsaane."
+    </div>
+
+    <button class="btn" onclick="startQuestions()">
+        Aagey Padhiye 💌
+    </button>
+</div>
+
+<script>
+
+/* Generate Stars */
+for(let i=0; i<80; i++){
+    let star = document.createElement("div");
+    star.className = "star";
+    star.style.width = star.style.height = Math.random()*3 + "px";
+    star.style.top = Math.random()*100 + "vh";
+    star.style.left = Math.random()*100 + "vw";
+    star.style.animationDuration = (Math.random()*3+2)+"s";
+    document.body.appendChild(star);
+}
+
+let questions = [
+"Might I inquire… are you at liberty on the 14th of February?",
+"Would you grant me the honour of your company for the evening? ✨",
+"May I endeavour to bring you joy and laughter throughout the night?",
+"Miss Chand… would you do me the extraordinary honour of being my Valentine? 💛"
+];
+
+let current = 0;
+
+function startQuestions() {
+    document.getElementById("mainCard").innerHTML = `
+        <h1>Miss Chand 🌙 ✨</h1>
+        <h2 id="question">${questions[0]}</h2>
+        <button class="btn" id="yesBtn" onclick="nextQuestion()">Indeed, I am 💛</button>
+        <button class="btn" id="noBtn" onmouseover="moveNo()">I fear not</button>
+    `;
+}
+
+function nextQuestion() {
+    createPetals();
+    const questionEl = document.getElementById("question");
+    questionEl.classList.add("fade-out");
+
+    setTimeout(() => {
+        current++;
+        if (current < questions.length) {
+            questionEl.innerText = questions[current];
+            questionEl.classList.remove("fade-out");
+            questionEl.classList.add("fade-in");
+        } else {
+            showEnding();
+        }
+    }, 600);
+}
+
+function showEnding() {
+    document.getElementById("mainCard").innerHTML = `
+        <h1>Most Splendid! 🌹</h1>
+        <div class="sher">
+        "Teri muskaan se roshan hai meri har subah-o-shaam,<br>
+        Agar tu saath ho toh har raat lage chaandni ke naam."
+        </div>
+        <h2>Yours devotedly 💌</h2>
+    `;
+    createPetals();
+}
+
+function moveNo() {
+    const btn = document.getElementById("noBtn");
+    const x = Math.random() * (window.innerWidth - 150);
+    const y = Math.random() * (window.innerHeight - 50);
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+}
+
+function createPetals() {
+    for (let i = 0; i < 30; i++) {
+        const petal = document.createElement("div");
+        petal.className = "petal";
+        petal.innerHTML = "🌹";
+        petal.style.left = Math.random() * 100 + "vw";
+        petal.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        document.body.appendChild(petal);
+        setTimeout(() => petal.remove(), 6000);
+    }
+}
+
+</script>
+
+</body>
+</html>
